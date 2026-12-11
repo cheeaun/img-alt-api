@@ -1,1 +1,7 @@
-.env
+.env*
+.dev.vars*
+node_modules/
+.wrangler/
+.cloudflare/
+dist/
+worker-startup.cpuprofile
