@@ -30,11 +30,18 @@ Additional environment variables (declare them in `cloudflare.config.ts` under `
 - `MAX_TOKENS` - Maximum output tokens, defaults to `140`.
 - `UPLOAD_LIMIT` - Maximum uploaded image size in bytes, defaults to `10485760` (10 MiB).
 
-`OPENAI_API_KEY` is declared as `bindings.secret()`; see [Deployment](#deployment) for production setup.
-
 ## Using another provider
 
-Most OpenAI-compatible providers only support the older `/v1/chat/completions` endpoint. To switch to one, add the settings to `worker.env` in `cloudflare.config.ts`:
+Most OpenAI-compatible providers only support the older `/v1/chat/completions` endpoint. To switch to one:
+
+1. Set `OPENAI_API_TYPE` to `"chat"`.
+2. Set `OPENAI_BASE_URL` to the provider's OpenAI-compatible base URL.
+3. Set `OPENAI_MODEL` to the provider's model name.
+4. Set the provider's API key in `.dev.vars` and as the production Worker secret.
+
+### Example: Gemini
+
+Gemini supports OpenAI-compatible requests via the [Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai) endpoint.
 
 ```ts
 env: {
@@ -45,30 +52,6 @@ env: {
   MAX_TOKENS: bindings.text("1024"),
 }
 ```
-
-Put the provider's key in `.dev.vars` for local development and set it as the production Worker secret.
-
-### Example: Gemini
-
-Gemini supports OpenAI-compatible requests via the [Gemini OpenAI compatibility](https://ai.google.dev/gemini-api/docs/openai) endpoint. Use the `worker.env` settings shown above with `OPENAI_API_TYPE` set to `"chat"`, the Gemini base URL, and a Gemini model, then set your Gemini API key in `.dev.vars` and as the production secret.
-
-## Deployment
-
-The Worker is deployed with Cloudflare Workers Builds from the `main` branch using `npx cf deploy`. The deployed API is available at `https://img-alt-api.<your-subdomain>.workers.dev`.
-
-`OPENAI_API_KEY` is declared as `bindings.secret()` in `cloudflare.config.ts`. Set the production secret with:
-
-```sh
-cf workers secrets update OPENAI_API_KEY --worker img-alt-api
-```
-
-or upload it with a deploy:
-
-```sh
-cf deploy --secrets-file .dev.vars
-```
-
-Image upload limits: the API accepts images up to 10 MiB (`UPLOAD_LIMIT`). Cloudflare Workers accepts request bodies up to 100 MB on Free and Pro zone plans, but large uploads can still hit Workers CPU and memory limits.
 
 ## REST API Endpoints
 
