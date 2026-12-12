@@ -10,13 +10,13 @@
     "deploy": "cf deploy"
   },
   "dependencies": {
-    "hono": "4.13.7",
-    "openai": "7.15.0"
+    "hono": "5.0.1",
+    "openai": "7.73.0"
   },
   "devDependencies": {
-    "cf": "^1.0.0",
+    "cf": "^1.1.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.163.0"
+    "wrangler": "^4.173.1"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
